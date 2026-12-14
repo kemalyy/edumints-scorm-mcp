@@ -109,6 +109,39 @@ alətləri çağırır; sən yüklənə bilən SCORM zip alırsan.
 > **Müəlliflik skill-i** ilə birlikdə işləyir (bu serverlə keyfiyyətli kurs yaratmağı süni intellekt
 > müştərisinə öyrədən Claude Agent Skill): https://github.com/kemalyy/edumints-scorm-skill
 
+## Nümunə
+
+Kurs tək bir `build_from_spec` çağırışı ilə yaradılır (bu, qısaldılmış `examples/small.json` faylıdır):
+
+```json
+{
+  "title": "Intro to SCORM",
+  "scorm_version": "1.2",
+  "language": "en",
+  "tracking": { "completion_rule": "viewed_all_and_passed", "passing_score": 50 },
+  "screens": [
+    { "type": "title_slide", "id": "t1", "title": "Intro to SCORM", "subtitle": "Core concepts in 5 minutes" },
+    { "type": "content_slide", "id": "c1", "title": "What is SCORM?", "body_html": "<p><strong>SCORM</strong> lets e-learning content talk to an LMS.</p>" },
+    { "type": "mcq", "id": "q1", "title": "Mini quiz", "prompt_html": "<p>What is SCORM for?</p>",
+      "options": [
+        { "id": "a", "text_html": "Content–LMS communication", "correct": true },
+        { "id": "b", "text_html": "Video editing" }
+      ], "points": 10 },
+    { "type": "summary", "id": "s1", "title": "Well done", "body_html": "<p>You learned the basics.</p>" }
+  ]
+}
+```
+
+```
+build_from_spec(spec) → { project_id, screens: 4, warnings: [] }
+build_package(project_id) → downloadable SCORM zip
+                              ├─ imsmanifest.xml
+                              ├─ index.html          (self-contained player + runtime)
+                              └─ assets/
+```
+
+Tam işlək spesifikasiyalar [`examples/`](examples/) qovluğundadır (oyunlar, budaqlanma, mövzulu və çoxdilli kurslar).
+
 ## Əsas alətlər (MCP)
 
 | Alət | Məqsəd |
