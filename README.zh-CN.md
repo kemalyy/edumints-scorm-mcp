@@ -100,6 +100,39 @@ SCORM 压缩包。
 > 与**创作技能（skill）**配套使用（一个 Claude Agent Skill，教 AI 客户端用本服务器创作高质量课程）：
 > https://github.com/kemalyy/edumints-scorm-skill
 
+## 示例
+
+一门课程由一次 `build_from_spec` 调用生成（下面是 `examples/small.json`，有删节）：
+
+```json
+{
+  "title": "Intro to SCORM",
+  "scorm_version": "1.2",
+  "language": "en",
+  "tracking": { "completion_rule": "viewed_all_and_passed", "passing_score": 50 },
+  "screens": [
+    { "type": "title_slide", "id": "t1", "title": "Intro to SCORM", "subtitle": "Core concepts in 5 minutes" },
+    { "type": "content_slide", "id": "c1", "title": "What is SCORM?", "body_html": "<p><strong>SCORM</strong> lets e-learning content talk to an LMS.</p>" },
+    { "type": "mcq", "id": "q1", "title": "Mini quiz", "prompt_html": "<p>What is SCORM for?</p>",
+      "options": [
+        { "id": "a", "text_html": "Content–LMS communication", "correct": true },
+        { "id": "b", "text_html": "Video editing" }
+      ], "points": 10 },
+    { "type": "summary", "id": "s1", "title": "Well done", "body_html": "<p>You learned the basics.</p>" }
+  ]
+}
+```
+
+```
+build_from_spec(spec) → { project_id, screens: 4, warnings: [] }
+build_package(project_id) → downloadable SCORM zip
+                              ├─ imsmanifest.xml
+                              ├─ index.html          (self-contained player + runtime)
+                              └─ assets/
+```
+
+完整可用的规范见 [`examples/`](examples/)（游戏、分支、主题化课程和多语言课程）。
+
 ## 核心工具（MCP）
 
 | 工具 | 用途 |
